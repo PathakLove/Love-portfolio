@@ -188,7 +188,6 @@
     <h1>LOVE PORTFOLIO</h1>
     <small>CODE · CREATE · AUTOMATE · REPEAT</small>
   </div>
-  <button id="enter" type="button">Skip ›</button>
   <button id="tapStart" type="button">TAP TO START</button>
 </div>
 
@@ -361,18 +360,21 @@ Code. Create. Automate. Repeat.</div>
   /* ---------- Arrival intro: ek baar chalega, phir site ---------- */
   var v = document.getElementById('arrivalVideo'),
       arrival = document.getElementById('arrival'),
-      skip = document.getElementById('enter'),
       tap = document.getElementById('tapStart');
   var introDone = false;
+  document.body.style.overflow = 'hidden';
   function hideIntro(){
     if(introDone) return;
     introDone = true;
     arrival.classList.add('hide');
-    try { v.pause(); } catch(e){}
+    document.body.style.overflow = '';
+    setTimeout(function(){ arrival.style.display = 'none'; }, 900);
   }
   v.addEventListener('ended', hideIntro);
-  v.addEventListener('error', hideIntro);
-  skip.addEventListener('click', hideIntro);
+  v.addEventListener('error', function(){
+    tap.textContent = 'VIDEO LOAD NAHI HUI. PAGE REFRESH KARO';
+    tap.classList.add('show');
+  });
 
   // Pehle sound ke saath try karo; block ho to muted karke chalao; wo bhi block ho to tap ka wait
   var p = v.play();
@@ -387,7 +389,7 @@ Code. Create. Automate. Repeat.</div>
     tap.classList.remove('show');
     v.muted = false;
     var p3 = v.play();
-    if(p3 && p3.catch){ p3.catch(hideIntro); }
+    if(p3 && p3.catch){ p3.catch(function(){ tap.classList.add('show'); }); }
   });
 
   /* ---------- Typing terminal ---------- */
