@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L · Portfolio</title>
+<style>
+  :root {
+    --bg: #07070d;
+    --panel: #0e0e18;
+    --text: #e9e7f5;
+    --muted: #9a97b5;
+    --purple: #a855f7;
+    --cyan: #5ff5ff;
+    --line: rgba(168, 85, 247, 0.25);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { --bg: #07070d; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { overflow-x: hidden; }
+
+  /* ---------- INTRO ---------- */
+  #intro {
+    position: fixed; inset: 0; z-index: 100; background: #000;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.9s ease, visibility 0.9s;
+  }
+  #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  #intro video {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  #skip {
+    position: absolute; right: 16px; bottom: 16px;
+    background: rgba(0,0,0,0.5); color: var(--text);
+    border: 1px solid var(--cyan); border-radius: 999px;
+    padding: 8px 16px; font-size: 14px; cursor: pointer;
+    backdrop-filter: blur(4px);
+  }
+  #skip:hover { background: rgba(95, 245, 255, 0.15); }
+  #tap {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.6); color: var(--cyan); font-size: 18px; letter-spacing: 2px;
+    cursor: pointer; border: 0; font-family: inherit;
+  }
+  #tap.show { display: flex; }
+
+  /* ---------- SITE ---------- */
+  #site { opacity: 0; transition: opacity 1s ease; }
+  #site.show { opacity: 1; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-size: 28px; margin-bottom: 24px; letter-spacing: 1px;
+    color: var(--cyan); text-shadow: 0 0 12px rgba(95,245,255,0.35);
+  }
+  p { color: var(--muted); line-height: 1.7; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 24px; background: rgba(7,7,13,0.7); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .logo { font-weight: 700; color: var(--cyan); text-decoration: none; letter-spacing: 2px; }
+  nav ul { list-style: none; display: flex; gap: 18px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 60px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20%;
+    background: radial-gradient(circle at 70% 40%, rgba(168,85,247,0.35), transparent 55%);
+    animation: drift 12s ease-in-out infinite alternate; z-index: 0;
+  }
+  @keyframes drift { to { transform: translate(-4%, 3%) scale(1.05); } }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero small { color: var(--purple); letter-spacing: 3px; text-transform: uppercase; font-size: 13px; }
+  .hero h1 {
+    font-size: clamp(44px, 9vw, 96px); line-height: 1.05; margin: 12px 0 16px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero .role { font-size: clamp(18px, 3vw, 24px); color: var(--text); margin-bottom: 18px; }
+  .btn {
+    display: inline-block; margin-right: 10px; margin-top: 10px; padding: 12px 22px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--purple);
+  }
+  .btn.primary { background: var(--purple); color: #fff; box-shadow: 0 0 20px rgba(168,85,247,0.45); }
+  .btn.ghost { color: var(--text); }
+  .btn.ghost:hover { background: rgba(168,85,247,0.15); }
+
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 0 25px rgba(95,245,255,0.15); }
+  .card h3 { margin-bottom: 8px; font-size: 19px; }
+  .card .tag { font-size: 12px; color: var(--cyan); margin-bottom: 10px; display: block; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skills span {
+    padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--panel); font-size: 14px;
+  }
+
+  footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    nav ul { gap: 12px; }
+    nav a { font-size: 13px; }
+    section { padding: 60px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero::before { animation: none; }
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO: plays first, then fades out to reveal the site -->
+<div id="intro" aria-label="Intro animation">
+  <video id="introVideo" src="intro.mp4" playsinline preload="auto"></video>
+  <button id="tap" type="button">TAP TO ENTER</button>
+  <button id="skip" type="button">Skip ›</button>
+</div>
+
+<!-- SITE -->
+<div id="site">
+  <nav>
+    <a class="logo" href="#top">L</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <small>Portfolio</small>
+      <h1>L</h1>
+      <div class="role">Developer · Designer · Creator</div>
+      <p>Mujhe interesting problems solve karna aur clean, fast experiences banana pasand hai.</p>
+      <a class="btn primary" href="#projects">View Work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>Yahan apne baare mein likhein: aap kya karte ho, kitna experience hai, aur kya build karna pasand hai. Ye text baad mein kisi bhi time change kar sakte ho.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Web · 2026</span>
+          <h3>Project One</h3>
+          <p>Short description of what this project does and the tech used.</p>
+        </div>
+        <div class="card">
+          <span class="tag">App · 2026</span>
+          <h3>Project Two</h3>
+          <p>Short description of what this project does and the tech used.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Design · 2025</span>
+          <h3>Project Three</h3>
+          <p>Short description of what this project does and the tech used.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+        <span>Node.js</span><span>Python</span><span>Git</span><span>Figma</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Kisi project ya kaam ke liye baat karni ho to message karein.</p>
+      <p style="margin-top:12px">
+        <a class="btn primary" href="mailto:you@example.com">Email me</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>© 2026 L · Built with love</footer>
+</div>
+
+<script>
+  (function () {
+    const intro = document.getElementById('intro');
+    const video = document.getElementById('introVideo');
+    const skipBtn = document.getElementById('skip');
+    const tapBtn = document.getElementById('tap');
+    const site = document.getElementById('site');
+    let finished = false;
+
+    function revealSite() {
+      if (finished) return;
+      finished = true;
+      intro.classList.add('hide');
+      site.classList.add('show');
+      video.pause();
+    }
+
+    // Intro video khatam hone par ya skip karne par site dikhao
+    video.addEventListener('ended', revealSite);
+    video.addEventListener('error', revealSite); // video load na ho to bhi site dikhe
+    skipBtn.addEventListener('click', revealSite);
+
+    // Pehle sound ke saath try karo; browser block kare to muted karke chalao
+    const p = video.play();
+    if (p !== undefined) {
+      p.catch(function () {
+        video.muted = true;
+        video.play().catch(function () {
+          // Autoplay bilkul block ho to user ke tap ka wait karo
+          tapBtn.classList.add('show');
+        });
+      });
+    }
+    tapBtn.addEventListener('click', function () {
+      tapBtn.classList.remove('show');
+      video.muted = false;
+      video.play();
+    });
+
+    // Safety: agar video kisi wajah se 15 sec mein khatam na ho to site dikhao
+    setTimeout(revealSite, 15000);
+  })();
+</script>
+</body>
+</html>
