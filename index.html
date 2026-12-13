@@ -2,250 +2,424 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L · Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L | Love Pathak</title>
+<meta name="description" content="Love Pathak - Building cool stuff from just a phone. Code. Create. Automate. Repeat.">
+<meta name="theme-color" content="#05070d">
 <style>
-  :root {
-    --bg: #07070d;
-    --panel: #0e0e18;
-    --text: #e9e7f5;
-    --muted: #9a97b5;
-    --purple: #a855f7;
-    --cyan: #5ff5ff;
-    --line: rgba(168, 85, 247, 0.25);
+  :root{
+    --bg:#05070d;
+    --panel:rgba(12,16,28,.78);
+    --text:#e6fff7;
+    --muted:#8aa39b;
+    --green:#27f5a6;
+    --blue:#27d4ff;
+    --purple:#9b5cff;
+    --line:rgba(39,245,166,.22);
+    --glow:0 0 18px rgba(39,245,166,.45);
   }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) { --bg: #07070d; }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  body { overflow-x: hidden; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Courier New",ui-monospace,Menlo,Consolas,monospace;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img,video{max-width:100%;display:block}
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7}
+  main,footer{position:relative;z-index:1}
+  section{padding:72px 18px;border-top:1px solid var(--line);position:relative}
+  .wrap{max-width:980px;margin:0 auto}
+  h2{font-size:clamp(22px,6vw,34px);color:var(--green);text-shadow:var(--glow);margin-bottom:18px;letter-spacing:1px}
+  h2::before{content:"$ ";color:var(--blue)}
+  p{color:var(--muted);margin-bottom:12px}
+  .neon{color:var(--green);text-shadow:0 0 6px var(--green),0 0 18px var(--green)}
 
-  /* ---------- INTRO ---------- */
-  #intro {
-    position: fixed; inset: 0; z-index: 100; background: #000;
-    display: flex; align-items: center; justify-content: center;
-    transition: opacity 0.9s ease, visibility 0.9s;
-  }
-  #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-  #intro video {
-    width: 100%; height: 100%; object-fit: cover;
-  }
-  #skip {
-    position: absolute; right: 16px; bottom: 16px;
-    background: rgba(0,0,0,0.5); color: var(--text);
-    border: 1px solid var(--cyan); border-radius: 999px;
-    padding: 8px 16px; font-size: 14px; cursor: pointer;
-    backdrop-filter: blur(4px);
-  }
-  #skip:hover { background: rgba(95, 245, 255, 0.15); }
-  #tap {
-    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.6); color: var(--cyan); font-size: 18px; letter-spacing: 2px;
-    cursor: pointer; border: 0; font-family: inherit;
-  }
-  #tap.show { display: flex; }
+  /* TOP BAR */
+  #topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(5,7,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .logo{font-size:26px;font-weight:700;color:var(--green);text-shadow:var(--glow)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:5px 10px;border:1px solid var(--green);border-radius:999px;color:var(--green);white-space:nowrap;animation:bpulse 2s infinite}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+  @keyframes bpulse{50%{box-shadow:0 0 12px rgba(39,245,166,.5)}}
+  #burger{background:none;border:1px solid var(--line);color:var(--green);width:44px;height:40px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+  #burger span{display:block;width:22px;height:2px;background:var(--green);box-shadow:var(--glow);border-radius:2px}
 
-  /* ---------- SITE ---------- */
-  #site { opacity: 0; transition: opacity 1s ease; }
-  #site.show { opacity: 1; }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
-  section { padding: 80px 0; border-top: 1px solid var(--line); }
-  h2 {
-    font-size: 28px; margin-bottom: 24px; letter-spacing: 1px;
-    color: var(--cyan); text-shadow: 0 0 12px rgba(95,245,255,0.35);
-  }
-  p { color: var(--muted); line-height: 1.7; }
+  /* SLIDE MENU */
+  #menu{position:fixed;top:0;right:0;height:100%;width:min(300px,82vw);z-index:60;background:rgba(7,10,18,.97);border-left:1px solid var(--green);transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);padding:80px 26px 30px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+  #menu.open{transform:translateX(0)}
+  #menu a{padding:12px 6px;border-bottom:1px dashed var(--line);color:var(--text);font-size:16px}
+  #menu a:hover{color:var(--green);padding-left:12px}
+  #menu a::before{content:"> ";color:var(--purple)}
+  #overlay{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+  #overlay.show{opacity:1;pointer-events:auto}
+  #menuClose{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--green);font-size:26px;cursor:pointer}
 
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 24px; background: rgba(7,7,13,0.7); backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .logo { font-weight: 700; color: var(--cyan); text-decoration: none; letter-spacing: 2px; }
-  nav ul { list-style: none; display: flex; gap: 18px; }
-  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
-  nav a:hover { color: var(--text); }
+  /* ARRIVAL (one-time intro overlay) */
+  #arrival{position:fixed;inset:0;z-index:200;height:100vh;height:100dvh;padding:0;border:0;overflow:hidden;background:#000;transition:opacity .9s ease,visibility .9s}
+  #arrival.hide{opacity:0;visibility:hidden;pointer-events:none}
+  #arrival video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #arrival::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.2),rgba(5,7,13,.1) 40%,rgba(5,7,13,.9));pointer-events:none}
+  .arrival-text{position:absolute;left:0;right:0;bottom:90px;z-index:2;text-align:center;padding:0 16px}
+  .arrival-text h1{font-size:clamp(26px,8vw,56px);color:var(--green);text-shadow:0 0 10px var(--green),0 0 26px var(--purple);letter-spacing:3px}
+  .arrival-text small{color:var(--blue);letter-spacing:2px}
+  #enter{position:absolute;right:16px;bottom:22px;z-index:2;background:rgba(5,7,13,.6);border:1px solid var(--green);color:var(--green);padding:10px 18px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:14px;box-shadow:var(--glow)}
+  #tapStart{position:absolute;inset:0;z-index:3;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:var(--green);border:0;font-family:inherit;font-size:16px;letter-spacing:2px;cursor:pointer}
+  #tapStart.show{display:flex}
 
-  .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 60px; position: relative; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: -20%;
-    background: radial-gradient(circle at 70% 40%, rgba(168,85,247,0.35), transparent 55%);
-    animation: drift 12s ease-in-out infinite alternate; z-index: 0;
-  }
-  @keyframes drift { to { transform: translate(-4%, 3%) scale(1.05); } }
-  .hero .wrap { position: relative; z-index: 1; }
-  .hero small { color: var(--purple); letter-spacing: 3px; text-transform: uppercase; font-size: 13px; }
-  .hero h1 {
-    font-size: clamp(44px, 9vw, 96px); line-height: 1.05; margin: 12px 0 16px;
-    background: linear-gradient(90deg, var(--cyan), var(--purple));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero .role { font-size: clamp(18px, 3vw, 24px); color: var(--text); margin-bottom: 18px; }
-  .btn {
-    display: inline-block; margin-right: 10px; margin-top: 10px; padding: 12px 22px; border-radius: 8px;
-    text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--purple);
-  }
-  .btn.primary { background: var(--purple); color: #fff; box-shadow: 0 0 20px rgba(168,85,247,0.45); }
-  .btn.ghost { color: var(--text); }
-  .btn.ghost:hover { background: rgba(168,85,247,0.15); }
+  /* HERO */
+  #home{min-height:100vh;display:flex;align-items:center;border-top:0;padding-top:110px}
+  .prompt{font-size:14px;color:var(--blue);margin-bottom:16px;min-height:24px;word-break:break-all}
+  .prompt .cur{display:inline-block;width:9px;height:16px;background:var(--green);vertical-align:middle;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero-l{font-size:clamp(90px,28vw,200px);font-weight:700;line-height:1;color:var(--green);text-shadow:0 0 8px var(--green),0 0 30px var(--green),0 0 60px var(--purple);margin-bottom:6px}
+  .hero-name{font-size:clamp(22px,6vw,36px);color:var(--text);margin-bottom:6px}
+  .tagline{color:var(--blue);margin-bottom:24px;font-size:clamp(14px,3.6vw,18px)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 26px}
+  .stat{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:14px 8px;text-align:center}
+  .stat b{display:block;font-size:clamp(20px,5.5vw,28px);color:var(--green);text-shadow:var(--glow)}
+  .stat span{font-size:11px;color:var(--muted)}
+  .btn{display:inline-block;padding:13px 20px;border-radius:10px;font-family:inherit;font-size:15px;font-weight:700;border:1px solid var(--green);color:var(--green);background:transparent;cursor:pointer;margin:4px 6px 4px 0;transition:.25s}
+  .btn.solid{background:var(--green);color:#03120c;box-shadow:var(--glow)}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--glow)}
 
-  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
-    transition: transform .25s ease, box-shadow .25s ease;
-  }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 0 25px rgba(95,245,255,0.15); }
-  .card h3 { margin-bottom: 8px; font-size: 19px; }
-  .card .tag { font-size: 12px; color: var(--cyan); margin-bottom: 10px; display: block; }
+  /* CARDS */
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:.3s;position:relative;overflow:hidden}
+  .card:hover{border-color:var(--green);box-shadow:var(--glow)}
+  .card h3{color:var(--blue);font-size:18px;margin-bottom:8px}
+  .card .tag{display:inline-block;font-size:11px;color:var(--purple);border:1px solid var(--purple);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+  .card p{font-size:14px}
+  .card .ico{font-size:28px;margin-bottom:8px}
+  .card ul{list-style:none;margin-top:8px}
+  .card li{font-size:13px;color:var(--muted);padding:3px 0}
+  .card li::before{content:"✓ ";color:var(--green)}
 
-  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-  .skills span {
-    padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--panel); font-size: 14px;
-  }
+  /* SKILLS */
+  .pills{display:flex;flex-wrap:wrap;gap:9px}
+  .pill{font-size:13px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);cursor:pointer;transition:.2s;font-family:inherit}
+  .pill:hover,.pill:focus{border-color:var(--green);color:var(--green);box-shadow:var(--glow);outline:none}
+  .pill::after{content:" ↗";color:var(--purple)}
 
-  footer { padding: 40px 0; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  /* PROJECTS */
+  .proj .thumb{height:120px;border-radius:10px;margin-bottom:14px;background:linear-gradient(135deg,rgba(39,212,255,.25),rgba(155,92,255,.35));display:flex;align-items:center;justify-content:center;font-size:40px;border:1px solid var(--line)}
 
-  @media (max-width: 640px) {
-    nav ul { gap: 12px; }
-    nav a { font-size: 13px; }
-    section { padding: 60px 0; }
+  /* ABOUT */
+  .about-box{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}
+  .about-box p{color:var(--text)}
+  .term{background:#02040a;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;color:var(--green);margin-top:16px;overflow-x:auto;white-space:pre}
+
+  /* FAQ */
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  summary{cursor:pointer;color:var(--blue);font-weight:700;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+ ";color:var(--green)}
+  details[open] summary::before{content:"- "}
+  details p{margin-top:8px;font-size:14px}
+
+  /* SOCIAL */
+  .social{display:grid;grid-template-columns:1fr;gap:12px}
+  .soc{display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);transition:.25s}
+  .soc:hover{border-color:var(--green);box-shadow:var(--glow);transform:translateX(4px)}
+  .soc .i{font-size:22px;width:36px;text-align:center}
+  .soc b{color:var(--text);display:block}
+  .soc small{color:var(--muted)}
+  #shareBtn{margin-top:14px}
+
+  /* BOTTOM CTA */
+  #bottom{text-align:center;padding:60px 18px 80px}
+  .lawliet-wrap{position:relative;max-width:520px;margin:0 auto}
+  .lawliet-wrap img{width:100%;height:auto;border-radius:14px;filter:drop-shadow(0 0 22px rgba(155,92,255,.35))}
+  /* Orb image ke andar hi hai, ye sirf uske upar ek clickable transparent area hai */
+  .orb{position:absolute;left:39%;top:50.5%;transform:translate(-50%,-50%);width:58%;aspect-ratio:1/1;border-radius:50%;cursor:pointer;background:transparent;transition:box-shadow .3s}
+  .orb:hover{box-shadow:0 0 40px rgba(95,245,255,.45)}
+  .cta-title{font-size:clamp(20px,5.5vw,30px);color:var(--green);text-shadow:var(--glow);margin:26px 0 10px}
+  .dm-pulse{display:inline-block;margin-top:18px;padding:14px 26px;border-radius:999px;background:var(--green);color:#03120c;font-weight:700;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(39,245,166,.6)}70%{box-shadow:0 0 0 18px rgba(39,245,166,0)}100%{box-shadow:0 0 0 0 rgba(39,245,166,0)}}
+
+  footer{text-align:center;padding:26px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer b{color:var(--green)}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* TABLET/DESKTOP */
+  @media (min-width:640px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .social{grid-template-columns:repeat(2,1fr)}
+    .stats{gap:16px}
   }
-  @media (prefers-reduced-motion: reduce) {
-    .hero::before { animation: none; }
-    .card { transition: none; }
+  @media (min-width:960px){
+    .grid.three{grid-template-columns:repeat(3,1fr)}
+    .logo{font-size:30px}
+    #topbar{padding:14px 32px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
   }
 </style>
 </head>
 <body>
 
-<!-- INTRO: plays first, then fades out to reveal the site -->
-<div id="intro" aria-label="Intro animation">
-  <video id="introVideo" src="intro.mp4" playsinline preload="auto"></video>
-  <button id="tap" type="button">TAP TO ENTER</button>
-  <button id="skip" type="button">Skip ›</button>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<!-- TOP BAR -->
+<header id="topbar">
+  <a href="#home" class="logo" aria-label="Home">L</a>
+  <span class="badge"><i></i>Available for Custom Projects</span>
+  <button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- SLIDE MENU -->
+<div id="overlay"></div>
+<nav id="menu" aria-label="Main menu">
+  <button id="menuClose" aria-label="Close menu">✕</button>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#services">Services</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#social">Social Media Links</a>
+  <a href="#bottom">Contact</a>
+</nav>
+
+<!-- 1. ARRIVAL: ek baar chalega, phir site dikhegi -->
+<div id="arrival" aria-label="Intro animation">
+  <video id="arrivalVideo" src="arrival.mp4" autoplay muted playsinline preload="auto"></video>
+  <div class="arrival-text">
+    <h1>LOVE PORTFOLIO</h1>
+    <small>CODE · CREATE · AUTOMATE · REPEAT</small>
+  </div>
+  <button id="enter" type="button">Skip ›</button>
+  <button id="tapStart" type="button">TAP TO START</button>
 </div>
 
-<!-- SITE -->
-<div id="site">
-  <nav>
-    <a class="logo" href="#top">L</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<main>
 
-  <header class="hero" id="top">
-    <div class="wrap">
-      <small>Portfolio</small>
-      <h1>L</h1>
-      <div class="role">Developer · Designer · Creator</div>
-      <p>Mujhe interesting problems solve karna aur clean, fast experiences banana pasand hai.</p>
-      <a class="btn primary" href="#projects">View Work</a>
-      <a class="btn ghost" href="#contact">Get in touch</a>
+<!-- 2. HERO -->
+<section id="home">
+  <div class="wrap">
+    <div class="prompt" id="typed"><span></span><span class="cur"></span></div>
+    <div class="hero-l reveal">L</div>
+    <div class="hero-name reveal">Love Pathak</div>
+    <div class="tagline reveal">Building cool stuff from just a phone | Code. Create. Automate. Repeat.</div>
+    <div class="stats reveal">
+      <div class="stat"><b>29+</b><span>Skills</span></div>
+      <div class="stat"><b>100%</b><span>Phone Built</span></div>
+      <div class="stat"><b>24/7</b><span>DM Open</span></div>
     </div>
-  </header>
-
-  <section id="about">
-    <div class="wrap">
-      <h2>About</h2>
-      <p>Yahan apne baare mein likhein: aap kya karte ho, kitna experience hai, aur kya build karna pasand hai. Ye text baad mein kisi bhi time change kar sakte ho.</p>
+    <div class="reveal">
+      <a class="btn solid" href="https://ig.me/m/pathak.lovex" target="_blank" rel="noopener">DM on Instagram</a>
+      <a class="btn" href="#projects">View Projects</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="projects">
-    <div class="wrap">
-      <h2>Projects</h2>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Web · 2026</span>
-          <h3>Project One</h3>
-          <p>Short description of what this project does and the tech used.</p>
-        </div>
-        <div class="card">
-          <span class="tag">App · 2026</span>
-          <h3>Project Two</h3>
-          <p>Short description of what this project does and the tech used.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Design · 2025</span>
-          <h3>Project Three</h3>
-          <p>Short description of what this project does and the tech used.</p>
-        </div>
-      </div>
+<!-- 3. ABOUT -->
+<section id="about">
+  <div class="wrap reveal">
+    <h2>About</h2>
+    <div class="about-box">
+      <p>Main <span class="neon">Love Pathak</span> hoon. Sirf phone se cool cheezein bana ta hoon: web, bots, automation, AI tools aur bahut kuch.</p>
+      <p>Har idea ko real product mein badalna mera kaam hai. Code likhna, design karna, aur sab kuch automate karna, sab phone se.</p>
+      <div class="term">kali@love:~$ whoami
+Love Pathak — builder from a phone
+kali@love:~$ cat mission.txt
+Code. Create. Automate. Repeat.</div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="skills">
-    <div class="wrap">
-      <h2>Skills</h2>
-      <div class="skills">
-        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
-        <span>Node.js</span><span>Python</span><span>Git</span><span>Figma</span>
-      </div>
+<!-- 4. SKILLS -->
+<section id="skills">
+  <div class="wrap reveal">
+    <h2>Skills</h2>
+    <p>Kisi bhi skill pe click karo, seedha DM khulega.</p>
+    <div class="pills" id="pills"></div>
+  </div>
+</section>
+
+<!-- 5. SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <div class="grid three">
+      <div class="card reveal"><div class="ico">🌐</div><h3>Web Development</h3><p>Fast, responsive websites and web apps, GitHub Pages ready.</p><ul><li>Portfolio & landing pages</li><li>SaaS & API integrations</li></ul></div>
+      <div class="card reveal"><div class="ico">🤖</div><h3>Bots & Automation</h3><p>Telegram, Discord and workflow bots that run on their own.</p><ul><li>Telegram Bot</li><li>Discord Bot, Scraping</li></ul></div>
+      <div class="card reveal"><div class="ico">🎬</div><h3>YouTube & AI Content</h3><p>Automated videos, shorts and AI image/video production.</p><ul><li>YouTube Automation</li><li>AI Video / Image, Video Editing</li></ul></div>
+      <div class="card reveal"><div class="ico">🛡️</div><h3>Security & OSINT</h3><p>Ethical testing and information research with Kali Linux.</p><ul><li>Ethical Hacking, Bug Hunting</li><li>OSINT, Kali Linux</li></ul></div>
+      <div class="card reveal"><div class="ico">🧠</div><h3>AI & Agents</h3><p>Custom AI agents, prompts and MCP integrations.</p><ul><li>Agent, MCP, Prompt Engineering</li><li>AI Maker</li></ul></div>
+      <div class="card reveal"><div class="ico">🎨</div><h3>UI/UX & Growth</h3><p>Clean design plus the marketing to get it seen.</p><ul><li>UI/UX, SEO</li><li>Digital Marketing, Community</li></ul></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p>Kisi project ya kaam ke liye baat karni ho to message karein.</p>
-      <p style="margin-top:12px">
-        <a class="btn primary" href="mailto:you@example.com">Email me</a>
-      </p>
+<!-- 6. PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid three">
+      <div class="card proj reveal"><div class="thumb">🪐</div><span class="tag">WEB</span><h3>Cosmic Portfolio</h3><p>Portal-style intro, neon UI, mobile-first portfolio site.</p></div>
+      <div class="card proj reveal"><div class="thumb">🤖</div><span class="tag">BOT</span><h3>Automation Bot</h3><p>Telegram bot that handles tasks and alerts automatically.</p></div>
+      <div class="card proj reveal"><div class="thumb">🎥</div><span class="tag">AI</span><h3>Auto Shorts Pipeline</h3><p>Script, voice and video made with AI, ready to post.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>© 2026 L · Built with love</footer>
-</div>
+<!-- 7. EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="grid">
+      <div class="card reveal"><span class="tag">SELF-TAUGHT</span><h3>Software & Web Development</h3><p>Hands-on building, real projects, daily practice.</p></div>
+      <div class="card reveal"><span class="tag">SECURITY</span><h3>Ethical Hacking & Kali Linux</h3><p>Labs, CTF-style practice and responsible bug hunting.</p></div>
+      <div class="card reveal"><span class="tag">CREATOR</span><h3>AI, Automation & Content</h3><p>Prompt engineering, AI video/image tools, no-code workflows.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq">
+  <div class="wrap reveal">
+    <h2>FAQ</h2>
+    <details><summary>Kya aap sirf phone se kaam karte ho?</summary><p>Haan, zyadatar kaam phone se hi build hota hai. Dhyan rahe, speed aur quality dono maintain hoti hain.</p></details>
+    <details><summary>Custom project ke liye kaise contact karu?</summary><p>Instagram DM pe message karo: @pathak.lovex. Requirement bhejo, main reply karunga.</p></details>
+    <details><summary>Kitna time lagta hai?</summary><p>Project ki size pe depend karta hai. DM pe bolo, estimate de dunga.</p></details>
+    <details><summary>Website GitHub pe host hogi?</summary><p>Haan, GitHub Pages pe deploy karna possible hai aur ye setup kar sakte hain.</p></details>
+  </div>
+</section>
+
+<!-- 9. SOCIAL -->
+<section id="social">
+  <div class="wrap reveal">
+    <h2>Social Media Links</h2>
+    <div class="social">
+      <a class="soc" href="https://instagram.com/pathak.lovex" target="_blank" rel="noopener"><span class="i">📸</span><div><b>Instagram</b><small>@pathak.lovex</small></div></a>
+      <a class="soc" href="https://github.com/" target="_blank" rel="noopener"><span class="i">🐙</span><div><b>GitHub</b><small>Source code & projects</small></div></a>
+      <a class="soc" href="https://youtube.com/" target="_blank" rel="noopener"><span class="i">▶️</span><div><b>YouTube</b><small>Automation & builds</small></div></a>
+      <a class="soc" href="https://t.me/" target="_blank" rel="noopener"><span class="i">✈️</span><div><b>Telegram</b><small>Chat & updates</small></div></a>
+    </div>
+    <button class="btn solid" id="shareBtn" type="button">🔗 Share this portfolio</button>
+  </div>
+</section>
+
+<!-- 10. BOTTOM CTA -->
+<section id="bottom">
+  <div class="wrap reveal">
+    <div class="lawliet-wrap">
+      <img src="lawliet.png" alt="Lawliet holding a glowing orb">
+      <a class="orb" href="https://ig.me/m/pathak.lovex" target="_blank" rel="noopener" aria-label="Custom Projects DM"></a>
+    </div>
+    <div class="cta-title">Custom Projects chahiye?</div>
+    <p>Idea bolo, main bana dunga. Instagram DM pe message karo.</p>
+    <a class="dm-pulse" href="https://ig.me/m/pathak.lovex" target="_blank" rel="noopener">DM @pathak.lovex</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>L</b> | Love Pathak © 2026
+</footer>
 
 <script>
-  (function () {
-    const intro = document.getElementById('intro');
-    const video = document.getElementById('introVideo');
-    const skipBtn = document.getElementById('skip');
-    const tapBtn = document.getElementById('tap');
-    const site = document.getElementById('site');
-    let finished = false;
-
-    function revealSite() {
-      if (finished) return;
-      finished = true;
-      intro.classList.add('hide');
-      site.classList.add('show');
-      video.pause();
+(function(){
+  /* ---------- Starfield background ---------- */
+  var c = document.getElementById('stars'), x = c.getContext('2d'), stars = [], W, H;
+  function resize(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+  function init(){ resize(); stars = []; var n = Math.min(160, Math.floor(W*H/9000));
+    for(var i=0;i<n;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,s:Math.random()*.4+.05,a:Math.random()}); }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){ var s=stars[i];
+      s.a += .02; s.y += s.s; if(s.y>H){ s.y=0; s.x=Math.random()*W; }
+      x.globalAlpha = .4 + Math.sin(s.a)*.4;
+      x.fillStyle = i%5===0 ? '#27d4ff' : (i%7===0 ? '#9b5cff' : '#27f5a6');
+      x.beginPath(); x.arc(s.x,s.y,s.r,0,Math.PI*2); x.fill();
     }
+    x.globalAlpha = 1;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+  }
+  addEventListener('resize', init); init(); draw();
 
-    // Intro video khatam hone par ya skip karne par site dikhao
-    video.addEventListener('ended', revealSite);
-    video.addEventListener('error', revealSite); // video load na ho to bhi site dikhe
-    skipBtn.addEventListener('click', revealSite);
+  /* ---------- Menu ---------- */
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu'),
+      overlay=document.getElementById('overlay'), menuClose=document.getElementById('menuClose');
+  function openMenu(){ menu.classList.add('open'); overlay.classList.add('show'); burger.setAttribute('aria-expanded','true'); }
+  function closeMenu(){ menu.classList.remove('open'); overlay.classList.remove('show'); burger.setAttribute('aria-expanded','false'); }
+  burger.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', closeMenu);
+  overlay.addEventListener('click', closeMenu);
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
 
-    // Pehle sound ke saath try karo; browser block kare to muted karke chalao
-    const p = video.play();
-    if (p !== undefined) {
-      p.catch(function () {
-        video.muted = true;
-        video.play().catch(function () {
-          // Autoplay bilkul block ho to user ke tap ka wait karo
-          tapBtn.classList.add('show');
-        });
-      });
-    }
-    tapBtn.addEventListener('click', function () {
-      tapBtn.classList.remove('show');
-      video.muted = false;
-      video.play();
+  /* ---------- Smooth scroll for all anchor links ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+      if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); history.replaceState(null,'','#'+id); }
     });
+  });
 
-    // Safety: agar video kisi wajah se 15 sec mein khatam na ho to site dikhao
-    setTimeout(revealSite, 15000);
+  /* ---------- Arrival intro: ek baar chalega, phir site ---------- */
+  var v = document.getElementById('arrivalVideo'),
+      arrival = document.getElementById('arrival'),
+      skip = document.getElementById('enter'),
+      tap = document.getElementById('tapStart');
+  var introDone = false;
+  function hideIntro(){
+    if(introDone) return;
+    introDone = true;
+    arrival.classList.add('hide');
+    try { v.pause(); } catch(e){}
+  }
+  v.addEventListener('ended', hideIntro);
+  v.addEventListener('error', hideIntro);
+  skip.addEventListener('click', hideIntro);
+
+  // Pehle sound ke saath try karo; block ho to muted karke chalao; wo bhi block ho to tap ka wait
+  var p = v.play();
+  if(p && p.catch){
+    p.catch(function(){
+      v.muted = true;
+      var p2 = v.play();
+      if(p2 && p2.catch){ p2.catch(function(){ tap.classList.add('show'); }); }
+    });
+  }
+  tap.addEventListener('click', function(){
+    tap.classList.remove('show');
+    v.muted = false;
+    var p3 = v.play();
+    if(p3 && p3.catch){ p3.catch(hideIntro); }
+  });
+
+  /* ---------- Typing terminal ---------- */
+  var cmd = './portfolio.sh', typed = document.querySelector('#typed span'), i = 0;
+  var prefix = 'kali@love:~$ ';
+  (function type(){
+    if(i <= cmd.length){ typed.textContent = prefix + cmd.slice(0,i); i++; setTimeout(type, 110); }
   })();
+
+  /* ---------- Skill pills (open DM) ---------- */
+  var skills = ['Software','Web','Agent','Automation','Bug Hunting','AI Maker','Crypto + Meme Coins','OSINT','SaaS','API','Telegram Bot','YouTube Automation','Prompt Engineering','Ethical Hacking','Kali Linux','UI/UX','Video Editing','Roblox','AI Video/Image','GitHub','MCP','No-Code','Scraping','Freelancing','App','Discord Bot','SEO','Digital Marketing','Community','Aur bohot kuch'];
+  var pills = document.getElementById('pills');
+  skills.forEach(function(s){
+    var b = document.createElement('button'); b.className='pill'; b.textContent = s; b.type='button';
+    b.addEventListener('click', function(){ window.open('https://ig.me/m/pathak.lovex','_blank','noopener'); });
+    pills.appendChild(b);
+  });
+
+  /* ---------- Share ---------- */
+  var share = document.getElementById('shareBtn');
+  share.addEventListener('click', function(){
+    var data = {title:'L | Love Pathak', text:'Building cool stuff from just a phone', url: location.href};
+    if(navigator.share){ navigator.share(data).catch(function(){}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(location.href).then(function(){ share.textContent='✅ Link copied!'; setTimeout(function(){ share.textContent='🔗 Share this portfolio'; },2000); }); }
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
