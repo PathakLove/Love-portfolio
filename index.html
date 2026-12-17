@@ -386,17 +386,27 @@ Code. Create. Automate. Repeat.</div>
   var introDone = false;
   document.body.style.overflow = 'hidden';
 
-  /* Intro ke baad background song (city-lights.mp3 root folder mein rakho) */
-  var song = new Audio('city-lights.mp3');
-  song.preload = 'auto';
-  song.volume = 0.6;
-  var songUnlocked = false;
-  song.addEventListener('error', function(){ /* file nahi mili to chupchaap skip */ });
+  /* Intro ke baad background song: YouTube embed (hidden player) */
+  var YT_ID = 'g9bMGb0JhWs';
+  var ytPlayer = null, ytReady = false, songUnlocked = false;
+  var ytBox = document.createElement('div');
+  ytBox.id = 'bgSong';
+  ytBox.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;bottom:0;overflow:hidden';
+  document.body.appendChild(ytBox);
+  var ytTag = document.createElement('script');
+  ytTag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytTag);
+  window.onYouTubeIframeAPIReady = function(){
+    ytPlayer = new YT.Player('bgSong', {
+      height: '1', width: '1', videoId: YT_ID,
+      playerVars: { playsinline: 1, controls: 0, loop: 1, playlist: YT_ID, rel: 0 },
+      events: { onReady: function(){ ytReady = true; } }
+    });
+  };
 
   function playSong(){
-    if(!songUnlocked) return;
-    var sp = song.play();
-    if(sp && sp.catch){ sp.catch(function(){}); }
+    if(!ytReady || !songUnlocked) return;
+    try { ytPlayer.unMute(); ytPlayer.setVolume(60); ytPlayer.playVideo(); } catch(e){}
   }
 
   function hideIntro(){
@@ -436,11 +446,8 @@ Code. Create. Automate. Repeat.</div>
       v.volume = 1;
       if(!introDone && v.paused){ var ps = v.play(); if(ps && ps.catch){ ps.catch(function(){}); } }
       /* User tap ke andar song ko "unlock" karo, taaki intro khatam hone par autoplay block na ho */
-      if(!songUnlocked){
-        var su = song.play();
-        if(su && su.then){
-          su.then(function(){ song.pause(); song.currentTime = 0; songUnlocked = true; }).catch(function(){});
-        }
+      if(!songUnlocked && ytReady){
+        try { ytPlayer.mute(); ytPlayer.playVideo(); setTimeout(function(){ ytPlayer.pauseVideo(); songUnlocked = true; }, 300); } catch(e){}
       }
     } catch(e){}
   }
