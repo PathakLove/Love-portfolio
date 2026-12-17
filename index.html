@@ -407,11 +407,12 @@ Code. Create. Automate. Repeat.</div>
   var musicBtn = document.createElement('button');
   musicBtn.type = 'button';
   musicBtn.textContent = '🎵 Play music';
-  musicBtn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:150;padding:10px 14px;border-radius:999px;border:1px solid var(--green);background:rgba(5,7,13,.85);color:var(--green);font:inherit;font-size:14px;cursor:pointer;display:none';
+  musicBtn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:250;padding:10px 14px;border-radius:999px;border:1px solid var(--green);background:rgba(5,7,13,.85);color:var(--green);font:inherit;font-size:14px;cursor:pointer;display:block';
   document.body.appendChild(musicBtn);
   var songOn = false;
   musicBtn.addEventListener('click', function(){
-    if(!ytReady) return;
+    if(!ytReady){ musicBtn.textContent = 'Music load ho raha hai...'; setTimeout(function(){ musicBtn.textContent = '🎵 Play music'; }, 2000); return; }
+    songUnlocked = true;
     try {
       if(songOn){ ytPlayer.pauseVideo(); songOn = false; musicBtn.textContent = '🎵 Play music'; }
       else { ytPlayer.unMute(); ytPlayer.setVolume(60); ytPlayer.playVideo(); songOn = true; musicBtn.textContent = '⏸ Pause music'; }
