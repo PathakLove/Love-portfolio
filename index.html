@@ -385,12 +385,27 @@ Code. Create. Automate. Repeat.</div>
       tap = document.getElementById('tapStart');
   var introDone = false;
   document.body.style.overflow = 'hidden';
+
+  /* Intro ke baad background song (city-lights.mp3 root folder mein rakho) */
+  var song = new Audio('city-lights.mp3');
+  song.preload = 'auto';
+  song.volume = 0.6;
+  var songUnlocked = false;
+  song.addEventListener('error', function(){ /* file nahi mili to chupchaap skip */ });
+
+  function playSong(){
+    if(!songUnlocked) return;
+    var sp = song.play();
+    if(sp && sp.catch){ sp.catch(function(){}); }
+  }
+
   function hideIntro(){
     if(introDone) return;
     introDone = true;
     arrival.classList.add('hide');
     document.body.style.overflow = '';
     setTimeout(function(){ arrival.style.display = 'none'; }, 900);
+    playSong();
   }
   v.addEventListener('ended', hideIntro);
   v.addEventListener('error', function(){
@@ -420,6 +435,13 @@ Code. Create. Automate. Repeat.</div>
       v.muted = false;
       v.volume = 1;
       if(!introDone && v.paused){ var ps = v.play(); if(ps && ps.catch){ ps.catch(function(){}); } }
+      /* User tap ke andar song ko "unlock" karo, taaki intro khatam hone par autoplay block na ho */
+      if(!songUnlocked){
+        var su = song.play();
+        if(su && su.then){
+          su.then(function(){ song.pause(); song.currentTime = 0; songUnlocked = true; }).catch(function(){});
+        }
+      }
     } catch(e){}
   }
   ['pointerdown','touchstart','keydown'].forEach(function(ev){
